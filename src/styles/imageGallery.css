@@ -1,0 +1,353 @@
+.carousel-section {
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #fafafa 0%, #ffffff 100%);
+  font-family: "PP Mori", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 600px;
+}
+
+.carousel-container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.carousel-header {
+  text-align: center;
+  margin-bottom: 50px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.carousel-title {
+  font-size: 2.6rem;
+  font-weight: 300;
+  margin-top: 15px;
+  color: #2d2e2e;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.title-highlight {
+  color: #e15252;
+  position: relative;
+}
+
+.title-highlight::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #e15252, #ff7b7b);
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+.carousel-subtitle {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.carousel-wrapper {
+  position: relative;
+}
+
+.image-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 400px;
+  box-shadow: 0 20px 40px rgba(45, 46, 46, 0.12);
+  margin-bottom: 30px;
+  background: #f8f8f8;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  z-index: 3;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #e15252;
+  transition: width 0.3s ease;
+}
+
+.image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(45, 46, 46, 0.85));
+  padding: 30px 25px 25px;
+  color: white;
+  z-index: 2;
+}
+
+.image-content {
+  max-width: 600px;
+}
+
+.image-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.image-description {
+  font-size: 1rem;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(45, 46, 46, 0.15);
+  color: #2d2e2e;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  z-index: 4;
+}
+
+.nav-button:hover {
+  background: #e15252;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(225, 82, 82, 0.3);
+}
+
+.prev-button {
+  left: 20px;
+}
+
+.next-button {
+  right: 20px;
+}
+
+.play-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #e15252;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: white;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  z-index: 4;
+  box-shadow: 0 4px 12px rgba(225, 82, 82, 0.3);
+}
+
+.play-button:hover {
+  background: #c44545;
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(225, 82, 82, 0.4);
+}
+
+.image-counter {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2d2e2e;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  z-index: 4;
+}
+
+.thumbnail-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 25px;
+  padding: 0 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.thumbnail-container::-webkit-scrollbar {
+  display: none;
+}
+
+.thumbnail {
+  position: relative;
+  width: 70px;
+  height: 50px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.thumbnail:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.active-thumbnail {
+  border: 2px solid #e15252;
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(225, 82, 82, 0.3);
+}
+
+.thumbnail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.active-indicator {
+  position: absolute;
+  inset: 0;
+  background: rgba(225, 82, 82, 0.2);
+  backdrop-filter: blur(1px);
+}
+
+.dot-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: #ddd;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot:hover {
+  background: #bbb;
+  transform: scale(1.1);
+}
+
+.active-dot {
+  background: #e15252;
+  transform: scale(1.3);
+  box-shadow: 0 2px 8px rgba(225, 82, 82, 0.4);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==== MEDIA QUERIES ==== */
+
+/* Laptops & small desktops */
+@media (max-width: 1024px) {
+  .carousel-container {
+    max-width: 90%;
+  }
+  .carousel-title {
+    font-size: 2.3rem;
+  }
+  .image-container {
+    height: 350px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .carousel-section {
+    padding: 30px 15px;
+  }
+  .carousel-title {
+    font-size: 2rem;
+  }
+  .carousel-subtitle {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+  .image-container {
+    height: 300px;
+    border-radius: 16px;
+  }
+  .nav-button {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+  .play-button, .image-counter {
+    top: 15px;
+  }
+  .thumbnail-container {
+    gap: 8px;
+  }
+  .thumbnail {
+    width: 60px;
+    height: 42px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .carousel-title {
+    font-size: 2rem;
+  }
+  .image-container {
+    height: 240px;
+  }
+  .image-title {
+    font-size: 1.2rem;
+  }
+  .image-description {
+    font-size: 0.9rem;
+  }
+  .thumbnail {
+    width: 50px;
+    height: 35px;
+  }
+}

@@ -1,0 +1,407 @@
+/* ================= BASE / DESKTOP STYLES ================= */
+.bsofs-wrapper {
+  padding: 40px 20px;
+  background-color: #fafafa;
+  font-family: "PP Mori", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #2d2e2e;
+}
+
+.bsofs-container {
+  display: flex;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+/* LEFT */
+.bsofs-left-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bsofs-title-section {
+  margin-bottom: 18px;
+}
+
+.bsofs-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 300;
+  color: #2d2e2e;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.bsofs-gradient-text {
+  background: linear-gradient(45deg, #e15252, #ac875c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtext (mobile-first hidden by default; shown on small screens via media query) */
+.bsofs-subtext {
+  display: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #6f6f6f;;
+  margin-bottom: 10px;
+}
+
+/* Features grid & central hub */
+.bsofs-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 20px;
+  position: relative;
+  align-items: stretch;
+}
+
+.bsofs-central-hub {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #e15252, #ac875c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  z-index: 10;
+}
+
+.bsofs-hub-text {
+  color: #fff;
+  font-weight: 900;
+  font-size: 11px;
+  text-align: center;
+}
+
+.bsofs-feature-card {
+  padding: 20px 15px;
+  border-radius: 14px;
+  border: 2px solid;
+  backdrop-filter: blur(8px);
+  background-color: rgba(255,255,255,0.92);
+  text-align: center;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  cursor: default;
+}
+
+.bsofs-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.bsofs-feature-icon {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.bsofs-feature-title {
+  font-size: 1rem;
+  font-weight: 300;
+  margin: 0;
+}
+
+/* RIGHT: Collage */
+.bsofs-right-collage {
+  flex: 1;
+  margin-top: 0px;
+}
+
+.bsofs-collage-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* desktop collage pieces */
+.bsofs-top-image,
+.bsofs-portrait-image,
+.bsofs-landscape-small,
+.bsofs-square-image {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  cursor: pointer;
+}
+
+.bsofs-top-image {
+  height: 160px;
+}
+
+.bsofs-middle-row {
+  display: flex;
+  gap: 12px;
+  height: 220px;
+}
+
+.bsofs-portrait-image {
+  flex: 0.6;
+}
+
+.bsofs-landscape-small {
+  flex: 1;
+}
+
+.bsofs-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  height: 120px;
+}
+
+.bsofs-square-image {
+  min-height: 100%;
+}
+
+/* image common */
+.bsofs-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Mobile grid (2x2) - hidden on desktop; shown via media queries */
+.bsofs-grid-4 {
+  display: none;
+}
+
+/* --- FULLSCREEN POPUP STYLE --- */
+.bsofs-fullscreen-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: bsofsModalFadeIn 0.36s ease-in-out;
+}
+
+@keyframes bsofsModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.bsofs-modal-content {
+  position: relative;
+  width: 95vw;
+  height: 95vh;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+/* Close button */
+.bsofs-modal-close {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #e15252;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.bsofs-modal-close:hover,
+.bsofs-modal-close:focus {
+  transform: scale(1.05);
+  background-color: rgba(225, 82, 82, 0.06);
+  outline: none;
+}
+
+/* navigation arrows */
+.bsofs-modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #e15252;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.bsofs-modal-nav:hover,
+.bsofs-modal-nav:focus {
+  transform: translateY(-50%) scale(1.06);
+  background-color: rgba(225,82,82,0.06);
+  outline: none;
+}
+.bsofs-modal-nav.prev { left: 1.6rem; }
+.bsofs-modal-nav.next { right: 1.6rem; }
+
+/* image container */
+.bsofs-modal-image-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.bsofs-modal-image {
+  width: auto;
+  max-width: 80%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  animation: bsofsImageFadeIn 0.22s ease;
+}
+@keyframes bsofsImageFadeIn {
+  from { opacity: 0; transform: scale(0.995); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= RESPONSIVE: multiple breakpoints ================ */
+
+/* 4K / Very large screens (>=1600px) */
+@media (min-width: 1600px) {
+  .bsofs-title { font-size: 3.0rem; }
+  .bsofs-feature-card { height: 160px; }
+  .bsofs-top-image { height: 220px; }
+  .bsofs-middle-row { height: 260px; }
+  .bsofs-bottom-row { height: 160px; }
+  .bsofs-modal-image { max-width: 70%; max-height: 80vh; }
+}
+
+/* Large desktops (1200 - 1599px) */
+@media (max-width: 1599px) and (min-width: 1200px) {
+  .bsofs-container { gap: 40px; }
+  .bsofs-title { font-size: 2.4rem; }
+}
+
+/* Laptops (992 - 1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .bsofs-container { gap: 30px; }
+  .bsofs-feature-card { height: 140px; }
+}
+
+/* Tablets (768 - 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+  .bsofs-container { gap: 22px; }
+  .bsofs-title { font-size: 2.0rem; }
+  .bsofs-middle-row { height: 200px; }
+}
+
+/* MOBILE (<= 767px) — custom mobile design as requested */
+@media (max-width: 767px) {
+  .bsofs-wrapper { padding: 22px 14px; }
+  .bsofs-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  /* Title adjustments: readable, two-line layout */
+  .bsofs-title {
+    font-size: 1.4rem;
+    line-height: 1.25;
+    font-weight: 500;
+    max-width: 100%;
+    margin-bottom: 6px;
+  }
+  .bsofs-title-br { display: inline; }
+
+  /* Show mobile-only subtext and hide the circular hub */
+  .bsofs-subtext {
+    display: block;
+  }
+  .bsofs-central-hub {
+    display: none;
+  }
+
+  /* Features should be a single column list on mobile */
+  .bsofs-features-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    position: relative; /* keep positioning for cards but hub hidden */
+  }
+  .bsofs-feature-card {
+    height: auto;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    text-align: left;
+  }
+  .bsofs-feature-icon { font-size: 1.6rem; }
+
+  /* Collage: hide complex desktop layout and show simple 2x2 grid */
+  .bsofs-top-image,
+  .bsofs-middle-row,
+  .bsofs-bottom-row {
+    display: none;
+  }
+
+  .bsofs-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+  }
+  .bsofs-grid-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    height: 140px;
+    cursor: pointer;
+  }
+  .bsofs-grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Modal tweaks for small screens */
+  .bsofs-modal-content {
+    width: 100vw;
+    height: 100vh;
+    padding: 12px;
+  }
+  .bsofs-modal-image { max-width: 94%; max-height: 62vh; }
+  .bsofs-modal-close { top: 12px; right: 12px; width: 40px; height: 40px; }
+  .bsofs-modal-nav { width: 48px; height: 48px; }
+  .bsofs-modal-nav.prev { left: 8px; }
+  .bsofs-modal-nav.next { right: 8px; }
+}
+
+/* Small Mobile (<= 480px) additional tweaks */
+@media (max-width: 480px) {
+  .bsofs-title { font-size: 27px; font-weight: 300;}
+  .bsofs-grid-item { height: 120px; }
+  .bsofs-feature-card { padding: 12px; text-align: center; }
+  .bsofs-feature-title { font-size: 0.95rem; }
+  .bsofs-subtext { font-size: 1.2rem; letter-spacing: 0.2px; }
+}

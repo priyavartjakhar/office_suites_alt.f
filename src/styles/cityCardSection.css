@@ -1,0 +1,134 @@
+/* === CITY SECTION STYLES === */
+
+.city-section {
+  padding: 2rem 1.5rem;
+  background: #fdfdfd;
+}
+
+.city-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.city-heading {
+  font-size: 2.8rem;
+  color: #1a1a1a;
+  font-weight: 300;
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+}
+
+.city-heading::after {
+  content: "";
+  width: 60px;
+  height: 5px;
+  background-color: #e15252;
+  display: block;
+  margin: 0.75rem auto 0;
+  border-radius: 5px;
+}
+
+.city-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.city-card {
+  position: relative;
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.city-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.city-gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+}
+
+.city-text-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: white;
+  z-index: 2;
+}
+
+.city-text-overlay h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* === RESPONSIVE BREAKPOINTS === */
+
+/* Large tablets & small laptops (3 per row) */
+@media (max-width: 1024px) {
+  .city-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablets & large mobiles (2 per row) */
+@media (max-width: 768px) {
+  .city-heading {
+    font-size: 2rem;
+  }
+
+  .city-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .city-card {
+    height: 220px;
+  }
+
+  .city-text-overlay {
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .city-text-overlay h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Small mobiles (2 per row but smaller cards) */
+@media (max-width: 480px) {
+  .city-heading {
+    font-size: 1.7rem;
+  }
+
+  .city-grid {
+    gap: 1.2rem;
+  }
+
+  .city-card {
+    height: 200px;
+  }
+
+  .city-text-overlay {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .city-text-overlay h3 {
+    font-size: 1rem;
+  }
+}
